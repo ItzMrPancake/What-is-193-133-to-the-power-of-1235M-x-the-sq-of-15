@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, FormEvent } from 'react';
+import { useState, FormEvent } from 'react';
 import {
   Mail,
   Phone,
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { DEVELOPER_PROFILE } from '../data/content';
 import { PlanId } from '../types';
-import { FORMSUBMIT_ACTION_URL } from '../utils/sendInquiry';
+import { FORMSUBMIT_ACTION_URL, submitFormSubmitAjax } from '../utils/sendInquiry';
 
 interface ContactPageProps {
   onNavigateHome: () => void;
@@ -34,18 +34,9 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
   const [honey, setHoney] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [successDetail, setSuccessDetail] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const awaitingResponseRef = useRef(false);
-  const timeoutRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        window.clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
 
   const handleCopy = async (textToCopy: string, type: 'gmail' | 'outlook' | 'phone') => {
     try {
@@ -70,51 +61,52 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
     }
   };
 
-  const handleIframeLoad = () => {
-    if (!awaitingResponseRef.current) return;
-    awaitingResponseRef.current = false;
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setIsSubmitting(false);
-    setName('');
-    setEmail('');
-    setPhone('');
-    setCompany('');
-    setWebsiteUrl('');
-    setTimeline('immediate');
-    setMessage('');
-    setHoney('');
-    setSubmitted(true);
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setError(null);
     setSubmitted(false);
+    setSuccessDetail(null);
 
     const formData = new FormData(e.currentTarget);
     const honeyValue = String(formData.get('_honey') ?? honey);
 
     // Stop submission if _honey is filled
     if (honeyValue.trim() !== '') {
-      e.preventDefault();
       return;
     }
 
-    awaitingResponseRef.current = true;
-    setIsSubmitting(true);
+    const fieldValues = Object.fromEntries(
+      Array.from(formData.entries()).map(([k, v]) => [k, String(v)])
+    );
 
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-    }
-    timeoutRef.current = window.setTimeout(() => {
-      if (awaitingResponseRef.current) {
-        awaitingResponseRef.current = false;
-        setIsSubmitting(false);
-        setError('Request timed out. Please try again or email Jacob directly.');
+    setIsSubmitting(true);
+    try {
+      const result = await submitFormSubmitAjax({
+        ...fieldValues,
+        _honey: honeyValue,
+      });
+
+      if (result.sent) {
+        setName('');
+        setEmail('');
+        setPhone('');
+        setCompany('');
+        setWebsiteUrl('');
+        setTimeline('immediate');
+        setMessage('');
+        setHoney('');
+        setSuccessDetail(result.message ?? null);
+        setSubmitted(true);
       }
-    }, 15000);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your inquiry right now. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -318,22 +310,13 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Contact Form */}
           <div className="lg:col-span-7 rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6 sm:p-8 shadow-xl">
-            <iframe
-              name="contact-page-submit-frame"
-              title="Contact page submission target"
-              className="hidden"
-              onLoad={handleIframeLoad}
-            />
             <form
               action={FORMSUBMIT_ACTION_URL}
               method="POST"
-              target="contact-page-submit-frame"
               onSubmit={handleSubmit}
               className="space-y-5"
             >
-                {/* FormSubmit configuration & hidden spam-protection honeypot */}
-                <input type="hidden" name="_subject" value="New Contact Form Submission" />
-                <input type="hidden" name="_captcha" value="false" />
+                {/* Hidden spam-protection honeypot & selected service */}
                 <input
                   type="text"
                   name="_honey"
@@ -546,7 +529,8 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                     <div>
                       <div className="font-semibold text-emerald-300">Project inquiry sent!</div>
                       <p className="text-emerald-200/80 mt-0.5">
-                        Thank you for reaching out. Jacob has received your details and will reply within 24 hours.
+                        {successDetail ||
+                          'Thank you for reaching out. Jacob has received your details and will reply within 24 hours.'}
                       </p>
                     </div>
                   </div>

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, FormEvent } from 'react';
+import { useState, FormEvent } from 'react';
 import {
   Mail,
   Phone,
@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { DEVELOPER_PROFILE, PLANS } from '../data/content';
 import { PlanId } from '../types';
-import { FORMSUBMIT_ACTION_URL } from '../utils/sendInquiry';
+import { FORMSUBMIT_ACTION_URL, submitFormSubmitAjax } from '../utils/sendInquiry';
 
 interface ContactSectionProps {
   onOpenFullContactPage?: () => void;
@@ -26,63 +26,55 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
   const [honey, setHoney] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [successDetail, setSuccessDetail] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const awaitingResponseRef = useRef(false);
-  const timeoutRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        window.clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
 
   const currentPlan = PLANS.find((p) => p.id === selectedPlan) || PLANS[1];
   const planLabel = `$500 Upfront Build + ${currentPlan.name} ($${currentPlan.price}/month)`;
 
-  const handleIframeLoad = () => {
-    if (!awaitingResponseRef.current) return;
-    awaitingResponseRef.current = false;
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setIsSubmitting(false);
-    setName('');
-    setEmail('');
-    setSiteUrl('');
-    setMessage('');
-    setHoney('');
-    setSubmitSuccess(true);
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setSubmitError(null);
     setSubmitSuccess(false);
+    setSuccessDetail(null);
 
     const formData = new FormData(e.currentTarget);
     const honeyValue = String(formData.get('_honey') ?? honey);
 
     // Stop submission if _honey is filled
     if (honeyValue.trim() !== '') {
-      e.preventDefault();
       return;
     }
 
-    awaitingResponseRef.current = true;
-    setIsSubmitting(true);
+    const fieldValues = Object.fromEntries(
+      Array.from(formData.entries()).map(([k, v]) => [k, String(v)])
+    );
 
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-    }
-    timeoutRef.current = window.setTimeout(() => {
-      if (awaitingResponseRef.current) {
-        awaitingResponseRef.current = false;
-        setIsSubmitting(false);
-        setSubmitError('Request timed out. Please try again or email Jacob directly.');
+    setIsSubmitting(true);
+    try {
+      const result = await submitFormSubmitAjax({
+        ...fieldValues,
+        _honey: honeyValue,
+      });
+
+      if (result.sent) {
+        setName('');
+        setEmail('');
+        setSiteUrl('');
+        setMessage('');
+        setHoney('');
+        setSuccessDetail(result.message ?? null);
+        setSubmitSuccess(true);
       }
-    }, 15000);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your message right now. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -232,23 +224,13 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
               </div>
             </div>
 
-            <iframe
-              name="contact-section-submit-frame"
-              title="Form submission target"
-              className="hidden"
-              onLoad={handleIframeLoad}
-            />
-
             <form
               action={FORMSUBMIT_ACTION_URL}
               method="POST"
-              target="contact-section-submit-frame"
               onSubmit={handleSubmit}
               className="space-y-3.5"
             >
               {/* FormSubmit configuration & hidden spam-protection honeypot */}
-              <input type="hidden" name="_subject" value="New Contact Form Submission" />
-              <input type="hidden" name="_captcha" value="false" />
               <input
                 type="text"
                 name="_honey"
@@ -333,7 +315,8 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
                   <div>
                     <div className="font-semibold text-emerald-300">Message sent successfully!</div>
                     <p className="text-emerald-200/80 mt-0.5">
-                      Thanks for reaching out. Jacob has received your inquiry and will reply within 24–48 hours.
+                      {successDetail ||
+                        'Thanks for reaching out. Jacob has received your inquiry and will reply within 24–48 hours.'}
                     </p>
                   </div>
                 </div>
