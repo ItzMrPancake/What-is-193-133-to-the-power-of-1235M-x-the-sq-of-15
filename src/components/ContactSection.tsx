@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { DEVELOPER_PROFILE, PLANS } from '../data/content';
 import { PlanId } from '../types';
-import { SECONDARY_RECIPIENT_EMAIL, submitFormSubmitAjax } from '../utils/sendInquiry';
+import { FORMSUBMIT_ACTION_URL, SECONDARY_RECIPIENT_EMAIL, submitFormSubmitAjax } from '../utils/sendInquiry';
 
 interface ContactSectionProps {
   onOpenFullContactPage?: () => void;
@@ -227,7 +227,7 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3.5">
+            <form action={FORMSUBMIT_ACTION_URL} method="POST" onSubmit={handleSubmit} className="space-y-3.5">
               {/* Hidden honeypot & selected plan */}
               <input
                 type="text"

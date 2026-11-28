@@ -2,7 +2,7 @@ import { useState, useEffect, FormEvent } from 'react';
 import { X, Phone, Sparkles, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PlanId } from '../types';
 import { PLANS, DEVELOPER_PROFILE } from '../data/content';
-import { submitFormSubmitAjax } from '../utils/sendInquiry';
+import { FORMSUBMIT_ACTION_URL, submitFormSubmitAjax } from '../utils/sendInquiry';
 
 interface IntakeModalProps {
   isOpen: boolean;
@@ -157,7 +157,7 @@ export function IntakeModal({
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-3">
+        <form action={FORMSUBMIT_ACTION_URL} method="POST" onSubmit={handleSubmit} className="mt-5 space-y-3">
           {/* Hidden spam-protection honeypot & selected plan */}
           <input
             type="text"

@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { DEVELOPER_PROFILE } from '../data/content';
 import { PlanId } from '../types';
-import { submitFormSubmitAjax } from '../utils/sendInquiry';
+import { FORMSUBMIT_ACTION_URL, submitFormSubmitAjax } from '../utils/sendInquiry';
 
 interface ContactPageProps {
   onNavigateHome: () => void;
@@ -310,7 +310,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Contact Form */}
           <div className="lg:col-span-7 rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6 sm:p-8 shadow-xl">
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form action={FORMSUBMIT_ACTION_URL} method="POST" onSubmit={handleSubmit} className="space-y-5">
                 {/* Hidden spam-protection honeypot & selected service */}
                 <input
                   type="text"

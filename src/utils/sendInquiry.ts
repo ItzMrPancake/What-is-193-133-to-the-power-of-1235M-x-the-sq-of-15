@@ -112,7 +112,9 @@ export function dispatchMailtoUniversal(mailtoUrl: string) {
   }
 }
 
-export const FORMSUBMIT_AJAX_ENDPOINT = 'https://formsubmit.co/ajax/jacobg.webdev@gmail.com';
+export const FORMSUBMIT_TOKEN = 'e97f9f6ecbdd361c4a80171327255c22';
+export const FORMSUBMIT_ACTION_URL = `https://formsubmit.co/${FORMSUBMIT_TOKEN}`;
+export const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_TOKEN}`;
 
 export interface FormSubmitFields {
   [key: string]: string | number | undefined;
