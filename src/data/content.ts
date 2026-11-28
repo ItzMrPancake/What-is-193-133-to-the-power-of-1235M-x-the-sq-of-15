@@ -13,7 +13,7 @@ export const PLANS: MaintenancePlan[] = [
     features: [
       '$500 upfront custom website build & deployment',
       'High-performance web hosting & SSL maintenance',
-      'Proactive security monitoring & daily cloud backups',
+      'Proactive security monitoring & uptime checks',
       'Up to 3 content / text / photo updates per month included',
       '24/7 uptime health monitoring (99.9% guarantee)',
       'Direct developer support via email & phone',
@@ -41,7 +41,7 @@ export const PLANS: MaintenancePlan[] = [
       '$500 upfront custom website build & deployment',
       'High-performance web hosting & priority infrastructure',
       'Expedited support queue with faster turnaround',
-      'Comprehensive security updates & daily off-site backups',
+      'Comprehensive security updates & site health monitoring',
       'Up to 10 small updates per month included',
       '1 major layout edit per month included ($150 value)',
       'Lowest extra edits: only $3/small and +$10/big',
@@ -83,7 +83,6 @@ export const SCOPE_ITEMS = {
     'SSL certificate monitoring and auto-renewal',
     'Core platform and CMS security patch installations',
     'Proactive malware and vulnerability scanning',
-    'Automated scheduled backups before applying updates',
     'DNS and domain health verification',
   ],
 };
@@ -153,7 +152,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: 'What web hosting maintenance is included in the monthly fee?',
-    answer: 'I monitor server performance, uptime, SSL security certificates, database connections, and ensure your domain records and daily cloud backups are healthy. If your site ever experiences unexpected downtime, I address and resolve it immediately.',
+    answer: 'I monitor server performance, uptime, SSL security certificates, database connections, and ensure your domain records are healthy. If your site ever experiences unexpected downtime, I address and resolve it immediately.',
     category: 'technical',
   },
 ];
@@ -161,10 +160,9 @@ export const FAQS: FaqItem[] = [
 export const DEVELOPER_PROFILE = {
   name: 'Jacob George',
   role: 'Website Developer',
-  email: 'blaiseplays12@gmail.com',
-  secondaryEmail: 'jacobg.webdev@gmail.com',
+  email: 'jacobg.webdev@gmail.com',
   alternateEmail: 'jacobg.websitedev@outlook.com',
-  allEmails: 'blaiseplays12@gmail.com,jacobg.webdev@gmail.com',
+  allEmails: 'jacobg.webdev@gmail.com',
   phone: '940-204-0978',
   phoneFormatted: '(940) 204-0978',
   location: 'Remote · Serving Clients Worldwide',

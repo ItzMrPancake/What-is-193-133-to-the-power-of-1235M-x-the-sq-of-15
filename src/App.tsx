@@ -5,7 +5,6 @@ import { MaintenancePlans } from './components/MaintenancePlans';
 import { PlanCalculator } from './components/PlanCalculator';
 import { ScopeGuide } from './components/ScopeGuide';
 import { Workflow } from './components/Workflow';
-import { Testimonials } from './components/Testimonials';
 import { Faq } from './components/Faq';
 import { ContactSection } from './components/ContactSection';
 import { ContactPage } from './components/ContactPage';
@@ -108,9 +107,6 @@ export default function App() {
 
               {/* How Maintenance Works (Workflow) */}
               <Workflow />
-
-              {/* Testimonials */}
-              <Testimonials />
 
               {/* Frequently Asked Questions */}
               <Faq />

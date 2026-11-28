@@ -117,19 +117,13 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-neutral-400">Direct Developer Inboxes</div>
+                  <div className="text-xs text-neutral-400">Direct Developer Email</div>
                   <div className="flex flex-col gap-1 mt-0.5 font-mono text-sm">
                     <a
                       href={`mailto:${DEVELOPER_PROFILE.email}`}
                       className="text-white hover:text-amber-400 transition-colors"
                     >
                       {DEVELOPER_PROFILE.email}
-                    </a>
-                    <a
-                      href={`mailto:${DEVELOPER_PROFILE.secondaryEmail}`}
-                      className="text-xs text-neutral-400 hover:text-amber-300 transition-colors"
-                    >
-                      {DEVELOPER_PROFILE.secondaryEmail}
                     </a>
                   </div>
                 </div>

@@ -54,25 +54,23 @@ export function buildInquirySummary(payload: InquiryPayload): string {
   return lines.join('\n');
 }
 
-export const PRIMARY_RECIPIENT_EMAIL = 'blaiseplays12@gmail.com';
+export const PRIMARY_RECIPIENT_EMAIL = 'jacobg.webdev@gmail.com';
 export const SECONDARY_RECIPIENT_EMAIL = 'jacobg.webdev@gmail.com';
-export const PRIMARY_RECIPIENT_EMAILS = `${PRIMARY_RECIPIENT_EMAIL}, ${SECONDARY_RECIPIENT_EMAIL}`;
+export const PRIMARY_RECIPIENT_EMAILS = PRIMARY_RECIPIENT_EMAIL;
 
 /**
- * Generates an RFC-compliant mailto URI:
- * Single primary recipient in path (avoids crash/rejection in Apple Mail & Windows Outlook),
- * and secondary recipient in CC parameter.
+ * Generates an RFC-compliant mailto URI.
  */
 export function getMailtoLink(
   payload: InquiryPayload,
   primaryTo: string = PRIMARY_RECIPIENT_EMAIL,
-  ccTo: string = SECONDARY_RECIPIENT_EMAIL
+  ccTo: string = ''
 ): string {
   const subject = `Website Maintenance Request: ${payload.planOrService} ${payload.name ? `from ${payload.name}` : ''}`;
   const body = buildInquirySummary(payload);
 
   const queryParts: string[] = [];
-  if (ccTo) {
+  if (ccTo && ccTo !== primaryTo) {
     queryParts.push(`cc=${encodeURIComponent(ccTo)}`);
   }
   queryParts.push(`subject=${encodeURIComponent(subject)}`);
@@ -84,13 +82,13 @@ export function getMailtoLink(
 export function getWebGmailLink(payload: InquiryPayload): string {
   const subject = `Website Maintenance Request: ${payload.planOrService} ${payload.name ? `from ${payload.name}` : ''}`;
   const body = buildInquirySummary(payload);
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PRIMARY_RECIPIENT_EMAIL)}&cc=${encodeURIComponent(SECONDARY_RECIPIENT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PRIMARY_RECIPIENT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function getWebOutlookLink(payload: InquiryPayload): string {
   const subject = `Website Maintenance Request: ${payload.planOrService} ${payload.name ? `from ${payload.name}` : ''}`;
   const body = buildInquirySummary(payload);
-  return `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(PRIMARY_RECIPIENT_EMAIL)}&cc=${encodeURIComponent(SECONDARY_RECIPIENT_EMAIL)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(PRIMARY_RECIPIENT_EMAIL)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 /**

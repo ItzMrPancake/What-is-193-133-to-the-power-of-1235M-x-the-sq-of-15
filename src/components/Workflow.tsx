@@ -5,7 +5,7 @@ export function Workflow() {
     {
       number: '01',
       title: 'Simple Onboarding & Technical Audit',
-      description: 'Share your website address and hosting credentials. Jacob reviews your setup, verifies backup protocols, and configures security monitoring.',
+      description: 'Share your website address and hosting credentials. Jacob reviews your setup and configures security and uptime monitoring.',
       icon: ShieldCheck,
     },
     {
