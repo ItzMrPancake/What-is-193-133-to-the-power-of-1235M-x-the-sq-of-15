@@ -41,7 +41,7 @@ export function PlanCalculator({ onOpenIntake }: PlanCalculatorProps) {
             Calculate your ongoing monthly care cost
           </h2>
           <p className="mt-4 text-base text-neutral-400 leading-relaxed">
-            All custom websites start with a <span className="text-white font-semibold">$1,000 upfront build</span>. Select your expected monthly update volume below to estimate your monthly care. Extra edits are super affordable: only <span className="text-amber-400 font-semibold">$5 small / +$15 big</span> on Standard Care, and <span className="text-amber-400 font-semibold">$3 small / +$10 big</span> on Growth Care.
+            All custom websites start with a <span className="text-white font-semibold">$500 upfront build</span>. Select your expected monthly update volume below to estimate your monthly care. Extra edits are super affordable: only <span className="text-amber-400 font-semibold">$5 small / +$15 big</span> on Standard Care, and <span className="text-amber-400 font-semibold">$3 small / +$10 big</span> on Growth Care.
           </p>
         </div>
 
@@ -198,7 +198,7 @@ export function PlanCalculator({ onOpenIntake }: PlanCalculatorProps) {
                 <span className="text-xs text-neutral-400">/ month</span>
               </div>
               <div className="text-[10px] text-neutral-500 mt-0.5">
-                +$1,000 upfront custom build
+                +$500 upfront custom build
               </div>
 
               <div className="mt-4 space-y-2 text-xs text-neutral-300 border-t border-neutral-800 pt-3">
@@ -263,7 +263,7 @@ export function PlanCalculator({ onOpenIntake }: PlanCalculatorProps) {
                 <span className="text-xs text-neutral-400">/ month</span>
               </div>
               <div className="text-[10px] text-neutral-500 mt-0.5">
-                +$1,000 upfront custom build
+                +$500 upfront custom build
               </div>
 
               <div className="mt-4 space-y-2 text-xs text-neutral-300 border-t border-neutral-800 pt-3">

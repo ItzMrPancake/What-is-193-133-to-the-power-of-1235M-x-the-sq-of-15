@@ -183,7 +183,7 @@ export function ScopeGuide() {
             How your monthly invoice works in practice
           </h3>
           <p className="text-xs text-neutral-400 mt-1 mb-6">
-            There are never any surprise hourly invoices or hidden fees. All custom builds start at $1,000 upfront, followed by simple flat monthly care:
+            There are never any surprise hourly invoices or hidden fees. All custom builds start at $500 upfront, followed by simple flat monthly care:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -256,7 +256,7 @@ export function ScopeGuide() {
               Why this beats traditional web agency retainers
             </h4>
             <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
-              Traditional web design agencies charge thousands upfront and $150+ per hour for minor changes. With Jacob George, you get a custom website built for just <strong>$1,000 upfront</strong> paired with transparent monthly care starting at <strong>$100/mo</strong> with generous allowances and ultra-affordable extra edits (only $5 or $3 small, and +$15 or +$10 big).
+              Traditional web design agencies charge thousands upfront and $150+ per hour for minor changes. With Jacob George, you get a custom website built for just <strong>$500 upfront</strong> paired with transparent monthly care starting at <strong>$100/mo</strong> with generous allowances and ultra-affordable extra edits (only $5 or $3 small, and +$15 or +$10 big).
             </p>
           </div>
         </div>

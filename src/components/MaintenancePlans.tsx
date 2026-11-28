@@ -20,7 +20,7 @@ export function MaintenancePlans({ onOpenIntake, onOpenScopeGuide }: Maintenance
             Website Build &amp; Ongoing Care
           </h2>
           <p className="mt-4 text-base text-neutral-400 leading-relaxed">
-            Every website begins with a <span className="text-white font-semibold">$1,000 upfront build</span> for full-stack custom design &amp; development, paired with ongoing monthly developer maintenance and hosting care starting at <span className="text-amber-400 font-semibold">$100/mo</span>.
+            Every website begins with a <span className="text-white font-semibold">$500 upfront build</span> for full-stack custom design &amp; development, paired with ongoing monthly developer maintenance and hosting care starting at <span className="text-amber-400 font-semibold">$100/mo</span>.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export function MaintenancePlans({ onOpenIntake, onOpenScopeGuide }: Maintenance
                 <div>
                   {/* Upfront Build Badge */}
                   <div className="mb-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-md border border-amber-400/20">
-                    <span>$1,000 Upfront Build</span>
+                    <span>$500 Upfront Build</span>
                     <span className="text-neutral-500">+</span>
                     <span>{plan.name}</span>
                   </div>
@@ -77,7 +77,7 @@ export function MaintenancePlans({ onOpenIntake, onOpenScopeGuide }: Maintenance
                     </span>
                   </div>
                   <div className="text-[11px] text-neutral-400 mt-1 font-mono">
-                    Includes full $1,000 upfront custom build &amp; ongoing monthly care
+                    Includes full $500 upfront custom build &amp; ongoing monthly care
                   </div>
 
                   {/* Additional Changes Note */}
@@ -148,19 +148,19 @@ export function MaintenancePlans({ onOpenIntake, onOpenScopeGuide }: Maintenance
                         : 'bg-neutral-800 text-white hover:bg-neutral-700 active:scale-[0.99]'
                     }`}
                   >
-                    Select $1,000 Build + {plan.name} (${plan.price}/mo)
+                    Select $500 Build + {plan.name} (${plan.price}/mo)
                     <ArrowRight className="h-4 w-4" />
                   </button>
 
                   <div className="mt-3 text-center text-[11px] text-neutral-500">
                     {isPlus
-                      ? '$1,000 upfront + 10 updates & 1 big layout edit monthly'
-                      : '$1,000 upfront + 3 updates monthly · Hosting & security covered'}
+                      ? '$500 upfront + 10 updates & 1 big layout edit monthly'
+                      : '$500 upfront + 3 updates monthly · Hosting & security covered'}
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-neutral-800/60 flex items-center justify-center gap-3 text-[11px] text-neutral-400">
                     <a
-                      href={`mailto:${DEVELOPER_PROFILE.email}?subject=Direct%20Signup:%20$1000%20Build%20Plus%20${encodeURIComponent(plan.name)}`}
+                      href={`mailto:${DEVELOPER_PROFILE.email}?subject=Direct%20Signup:%20$500%20Build%20Plus%20${encodeURIComponent(plan.name)}`}
                       className="hover:text-amber-400 transition-colors flex items-center gap-1"
                     >
                       <Mail className="h-3 w-3 text-amber-400" />
@@ -189,10 +189,10 @@ export function MaintenancePlans({ onOpenIntake, onOpenScopeGuide }: Maintenance
             </div>
             <div>
               <h4 className="text-sm font-semibold text-white">
-                How does the $1,000 upfront build work with the monthly care?
+                How does the $500 upfront build work with the monthly care?
               </h4>
               <p className="text-xs text-neutral-400 mt-0.5">
-                You pay $1,000 upfront to design, code, and deploy your custom website. Once live, your chosen monthly care ($100/mo or $125/mo) keeps your hosting fast, security locked down, and updates handled.
+                You pay $500 upfront to design, code, and deploy your custom website. Once live, your chosen monthly care ($100/mo or $125/mo) keeps your hosting fast, security locked down, and updates handled.
               </p>
             </div>
           </div>

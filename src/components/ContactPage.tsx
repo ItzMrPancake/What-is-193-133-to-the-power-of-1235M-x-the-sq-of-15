@@ -51,13 +51,13 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
   const getServiceLabel = () => {
     switch (selectedService) {
       case 'basic':
-        return '$1,000 Upfront Build + Standard Care ($100/month · Extras: $5 small / $15 big)';
+        return '$500 Upfront Build + Standard Care ($100/month · Extras: $5 small / $15 big)';
       case 'plus':
-        return '$1,000 Upfront Build + Growth Care ($125/month · Extras: $3 small / $10 big)';
+        return '$500 Upfront Build + Growth Care ($125/month · Extras: $3 small / $10 big)';
       case 'speed':
         return 'Website Speed & Performance Optimization';
       default:
-        return '$1,000 Upfront Custom Website Build & Monthly Care';
+        return '$500 Upfront Custom Website Build & Monthly Care';
     }
   };
 
@@ -135,7 +135,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
             Let&apos;s build and protect your website.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Every custom website project starts with a <span className="text-white font-semibold">$1,000 upfront build fee</span>, combined with dedicated monthly developer care: <span className="text-amber-400 font-medium">Standard Care ($100/mo)</span> or <span className="text-amber-400 font-medium">Growth Care ($125/mo)</span>. Send me a message directly—I reply within 24 hours.
+            Every custom website project starts with a <span className="text-white font-semibold">$500 upfront build fee</span>, combined with dedicated monthly developer care: <span className="text-amber-400 font-medium">Standard Care ($100/mo)</span> or <span className="text-amber-400 font-medium">Growth Care ($125/mo)</span>. Send me a message directly—I reply within 24 hours.
           </p>
         </div>
 
@@ -338,7 +338,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                     What plan or service do you need? <span className="text-amber-400">*</span>
                   </label>
                   <p className="text-[11px] text-neutral-400 mb-3">
-                    Every custom website project starts with a <strong>$1,000 upfront build fee</strong> paired with your monthly developer care plan.
+                    Every custom website project starts with a <strong>$500 upfront build fee</strong> paired with your monthly developer care plan.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <button
@@ -352,7 +352,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                     >
                       <div className="text-xs font-bold text-white">Standard Care Package</div>
                       <div className="text-amber-400 font-mono text-xs font-bold tabular-nums mt-0.5">
-                        $100 / mo <span className="text-neutral-400 font-normal text-[11px]">(+$1,000 upfront build)</span>
+                        $100 / mo <span className="text-neutral-400 font-normal text-[11px]">(+$500 upfront build)</span>
                       </div>
                       <div className="text-neutral-400 text-[11px] mt-1">
                         3 small updates/mo, managed hosting &amp; monthly security maintenance
@@ -373,7 +373,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                         <Sparkles className="h-3 w-3 text-amber-400" />
                       </div>
                       <div className="text-amber-400 font-mono text-xs font-bold tabular-nums mt-0.5">
-                        $125 / mo <span className="text-neutral-400 font-normal text-[11px]">(+$1,000 upfront build)</span>
+                        $125 / mo <span className="text-neutral-400 font-normal text-[11px]">(+$500 upfront build)</span>
                       </div>
                       <div className="text-neutral-400 text-[11px] mt-1">
                         10 updates/mo, 1 major layout edit/mo, lowest extras ($3/$10)
@@ -597,7 +597,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                   <div>
                     <div className="font-semibold text-white">Seamless Plan Setup</div>
                     <div className="text-neutral-400 mt-0.5">
-                      Whether you choose Standard Care ($100/mo) or Growth Care ($125/mo), we initiate your $1,000 custom build and ongoing support immediately.
+                      Whether you choose Standard Care ($100/mo) or Growth Care ($125/mo), we initiate your $500 custom build and ongoing support immediately.
                     </div>
                   </div>
                 </li>
@@ -621,7 +621,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                 Build &amp; Care Plans Summary
               </h2>
               <p className="text-[11px] text-neutral-400 mb-4">
-                All projects include a <strong>$1,000 upfront custom build</strong> paired with monthly developer care.
+                All projects include a <strong>$500 upfront custom build</strong> paired with monthly developer care.
               </p>
               <div className="space-y-3 text-xs">
                 <div className="p-3.5 rounded-lg bg-neutral-950 border border-neutral-800">
@@ -630,7 +630,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                     <span className="text-amber-400 font-mono tabular-nums">$100/mo</span>
                   </div>
                   <div className="text-amber-400/80 font-mono text-[11px] mt-0.5">
-                    +$1,000 upfront custom build
+                    +$500 upfront custom build
                   </div>
                   <div className="text-neutral-400 text-[11px] mt-1">
                     Managed hosting + SSL + 3 updates/mo (extra small: $5, layout: $15)
@@ -646,7 +646,7 @@ export function ContactPage({ onNavigateHome, onOpenIntake }: ContactPageProps) 
                     <span className="text-amber-400 font-mono tabular-nums">$125/mo</span>
                   </div>
                   <div className="text-amber-400/80 font-mono text-[11px] mt-0.5">
-                    +$1,000 upfront custom build
+                    +$500 upfront custom build
                   </div>
                   <div className="text-neutral-400 text-[11px] mt-1">
                     Managed hosting + 10 updates + 1 major layout edit/mo (extra small: $3, layout: $10)

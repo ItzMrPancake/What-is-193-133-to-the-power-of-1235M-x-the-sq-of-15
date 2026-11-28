@@ -27,27 +27,6 @@ export function Hero({ onOpenIntake }: HeroProps) {
               I’m <span className="text-white font-medium">Jacob George</span>. I build custom, responsive websites and provide dedicated monthly maintenance, handling security, web hosting, routine updates, and layout edits so your site stays fast, secure, and always up to date.
             </p>
 
-            {/* Quick pricing callout */}
-            <div className="mt-6 p-4 rounded-xl border border-neutral-800 bg-neutral-900/60 max-w-xl">
-              <div className="text-xs text-neutral-400 mb-2">Transparent Pricing Structure:</div>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-white">Upfront Build:</span>
-                  <span className="font-mono text-amber-400 font-bold tabular-nums">$1,000</span>
-                </div>
-                <div className="h-3.5 w-px bg-neutral-800 hidden sm:block"></div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-white">Standard Care:</span>
-                  <span className="font-mono text-amber-400 font-semibold tabular-nums">$100/mo</span>
-                </div>
-                <div className="h-3.5 w-px bg-neutral-800 hidden sm:block"></div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-white">Growth Care:</span>
-                  <span className="font-mono text-amber-400 font-semibold tabular-nums">$125/mo</span>
-                </div>
-              </div>
-            </div>
-
             {/* Action Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
@@ -63,7 +42,7 @@ export function Hero({ onOpenIntake }: HeroProps) {
                 onClick={() => onOpenIntake('basic')}
                 className="cursor-pointer inline-flex items-center justify-center rounded-lg border border-neutral-700 bg-neutral-900 px-5 py-3.5 text-sm font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white transition-colors whitespace-nowrap"
               >
-                Start $1,000 Build + Care
+                Start $500 Build + Care
               </button>
             </div>
 
@@ -130,7 +109,7 @@ export function Hero({ onOpenIntake }: HeroProps) {
         {/* 4-Item Proof Bar below the hero */}
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 pt-10 border-t border-neutral-800/80">
           <div>
-            <div className="text-2xl font-bold font-mono text-white tabular-nums">$1,000</div>
+            <div className="text-2xl font-bold font-mono text-white tabular-nums">$500</div>
             <div className="text-xs text-neutral-400 mt-1">Upfront custom website build</div>
           </div>
           <div>

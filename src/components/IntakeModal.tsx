@@ -44,7 +44,7 @@ export function IntakeModal({
   if (!isOpen) return null;
 
   const currentPlan = PLANS.find((p) => p.id === selectedPlanId) || PLANS[0];
-  const planLabel = `$1,000 Upfront Build + ${currentPlan.name} ($${currentPlan.price}/month)`;
+  const planLabel = `$500 Upfront Build + ${currentPlan.name} ($${currentPlan.price}/month)`;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -113,13 +113,13 @@ export function IntakeModal({
           Contact Jacob George
         </h3>
         <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
-          Every website requires a <strong>$1,000 upfront build fee</strong> paired with your chosen monthly care tier. Select your plan and submit the form below to reach Jacob directly.
+          Every website requires a <strong>$500 upfront build fee</strong> paired with your chosen monthly care tier. Select your plan and submit the form below to reach Jacob directly.
         </p>
 
         {/* Plan / Project Selector Buttons */}
         <div className="mt-5">
           <label className="block text-xs font-semibold text-neutral-300 mb-2">
-            Selected Plan ($1,000 Upfront Build + Monthly Care)
+            Selected Plan ($500 Upfront Build + Monthly Care)
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {PLANS.map((plan) => {
@@ -144,7 +144,7 @@ export function IntakeModal({
                     </span>
                   </div>
                   <div className="text-[11px] text-amber-400/80 font-mono mt-0.5">
-                    +$1,000 upfront build
+                    +$500 upfront build
                   </div>
                   <div className="text-[11px] text-neutral-400 mt-1 line-clamp-1">
                     {plan.id === 'plus'

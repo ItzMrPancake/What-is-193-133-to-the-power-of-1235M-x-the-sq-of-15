@@ -9,9 +9,9 @@ export const PLANS: MaintenancePlan[] = [
     name: 'Standard Care',
     price: 100,
     period: '/ month',
-    tagline: 'Full-stack website build upfront ($1,000) + essential monthly upkeep, hosting maintenance, and steady edits.',
+    tagline: 'Full-stack website build upfront ($500) + essential monthly upkeep, hosting maintenance, and steady edits.',
     features: [
-      '$1,000 upfront custom website build & deployment',
+      '$500 upfront custom website build & deployment',
       'High-performance web hosting & SSL maintenance',
       'Proactive security monitoring & daily cloud backups',
       'Up to 3 content / text / photo updates per month included',
@@ -22,10 +22,10 @@ export const PLANS: MaintenancePlan[] = [
     layoutEditsLimit: 0,
     extraSmallEditCost: 5,
     extraBigEditCost: 15,
-    extraEditCostNote: 'Requires $1,000 upfront build. Extra updates: only $5 · Major layout edits: +$15',
-    idealFor: 'Businesses needing a high-performance custom website ($1,000 upfront) plus reliable monthly maintenance.',
+    extraEditCostNote: 'Requires $500 upfront build. Extra updates: only $5 · Major layout edits: +$15',
+    idealFor: 'Businesses needing a high-performance custom website ($500 upfront) plus reliable monthly maintenance.',
     highlights: [
-      '$1,000 upfront build + $100/mo',
+      '$500 upfront build + $100/mo',
       '3 updates / month included',
       'Super affordable extras: only $5 small / +$15 big',
     ],
@@ -36,9 +36,9 @@ export const PLANS: MaintenancePlan[] = [
     price: 125,
     period: '/ month',
     badge: 'Most Popular',
-    tagline: 'Full-stack website build upfront ($1,000) + active monthly evolutions, 10 updates, 1 big layout edit, and priority queue.',
+    tagline: 'Full-stack website build upfront ($500) + active monthly evolutions, 10 updates, 1 big layout edit, and priority queue.',
     features: [
-      '$1,000 upfront custom website build & deployment',
+      '$500 upfront custom website build & deployment',
       'High-performance web hosting & priority infrastructure',
       'Expedited support queue with faster turnaround',
       'Comprehensive security updates & daily off-site backups',
@@ -51,10 +51,10 @@ export const PLANS: MaintenancePlan[] = [
     layoutEditsLimit: 1,
     extraSmallEditCost: 3,
     extraBigEditCost: 10,
-    extraEditCostNote: 'Requires $1,000 upfront build. 1 major layout edit included every month. Extra edits: only $3/small and +$10/big',
+    extraEditCostNote: 'Requires $500 upfront build. 1 major layout edit included every month. Extra edits: only $3/small and +$10/big',
     idealFor: 'Growing businesses, active storefronts, and brands that regularly refresh content, campaigns, and layouts.',
     highlights: [
-      '$1,000 upfront build + $125/mo',
+      '$500 upfront build + $125/mo',
       '10 updates + 1 major layout edit included',
       'Lowest extra edits: only $3 small / +$10 big',
     ],
@@ -99,7 +99,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: '2',
-    quote: 'Before Jacob, our storefront site broke during peak sales. His $1,000 custom build and monthly care fixed our speed, kept security rock-solid, and made monthly promo updates completely seamless.',
+    quote: 'Before Jacob, our storefront site broke during peak sales. His $500 custom build and monthly care fixed our speed, kept security rock-solid, and made monthly promo updates completely seamless.',
     author: 'Marcus C.',
     role: 'Founder & Retail Owner',
     company: 'Specialty Retail Co.',
@@ -118,7 +118,7 @@ export const TESTIMONIALS: Testimonial[] = [
 export const FAQS: FaqItem[] = [
   {
     question: 'How does the pricing work? Is there an upfront fee?',
-    answer: 'Yes. Every project begins with a $1,000 upfront custom website build fee, which covers full bespoke design, coding (React / Next.js / Tailwind), SEO architecture, mobile responsiveness, and deployment. Then, ongoing maintenance and hosting is paired with either our Standard Care ($100/month) or Growth Care ($125/month) plan.',
+    answer: 'Yes. Every project begins with a $500 upfront custom website build fee, which covers full bespoke design, coding (React / Next.js / Tailwind), SEO architecture, mobile responsiveness, and deployment. Then, ongoing maintenance and hosting is paired with either our Standard Care ($100/month) or Growth Care ($125/month) plan.',
     category: 'plans',
   },
   {
@@ -148,7 +148,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: 'Are there any contracts or lock-in periods?',
-    answer: 'None at all. The monthly maintenance plans are strictly month-to-month after your $1,000 upfront build is launched. You can upgrade, downgrade, or cancel whenever you wish with zero penalty or cancellation fees.',
+    answer: 'None at all. The monthly maintenance plans are strictly month-to-month after your $500 upfront build is launched. You can upgrade, downgrade, or cancel whenever you wish with zero penalty or cancellation fees.',
     category: 'plans',
   },
   {
@@ -171,7 +171,7 @@ export const DEVELOPER_PROFILE = {
   experience: '6+ Years Experience',
   turnaroundTime: '24–48 Hours',
   guarantee: 'Zero lock-in contracts · Direct developer access',
-  upfrontPrice: '$1,000 upfront',
-  upfrontPriceNumber: 1000,
+  upfrontPrice: '$500 upfront',
+  upfrontPriceNumber: 500,
   monthlyTiers: '$100/mo or $125/mo',
 };

@@ -71,9 +71,9 @@ export function Footer({ onNavigate }: FooterProps) {
             &copy; {new Date().getFullYear()} Jacob George. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span>$1,000 Upfront Build + Standard Care ($100/mo)</span>
+            <span>$500 Upfront Build + Standard Care ($100/mo)</span>
             <span>&middot;</span>
-            <span>$1,000 Upfront Build + Growth Care ($125/mo)</span>
+            <span>$500 Upfront Build + Growth Care ($125/mo)</span>
           </div>
         </div>
       </div>

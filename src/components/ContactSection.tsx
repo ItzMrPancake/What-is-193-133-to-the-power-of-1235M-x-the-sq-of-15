@@ -30,7 +30,7 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const currentPlan = PLANS.find((p) => p.id === selectedPlan) || PLANS[1];
-  const planLabel = `$1,000 Upfront Build + ${currentPlan.name} ($${currentPlan.price}/month)`;
+  const planLabel = `$500 Upfront Build + ${currentPlan.name} ($${currentPlan.price}/month)`;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -192,7 +192,7 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
             {/* Plan Selection Buttons */}
             <div className="mb-4">
               <label className="block text-xs font-medium text-neutral-300 mb-2">
-                Choose Your Plan ($1,000 Upfront Build + Monthly Care)
+                Choose Your Plan ($500 Upfront Build + Monthly Care)
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
@@ -209,7 +209,7 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
                     <span className="text-amber-400 font-mono text-xs font-bold tabular-nums">$100/mo</span>
                   </div>
                   <div className="text-neutral-400 text-[11px] mt-1">
-                    $1,000 upfront build + 3 updates/mo &amp; hosting
+                    $500 upfront build + 3 updates/mo &amp; hosting
                   </div>
                 </button>
 
@@ -227,7 +227,7 @@ export function ContactSection({ onOpenFullContactPage }: ContactSectionProps) {
                     <span className="text-amber-400 font-mono text-xs font-bold tabular-nums">$125/mo</span>
                   </div>
                   <div className="text-neutral-400 text-[11px] mt-1">
-                    $1,000 upfront build + 10 updates &amp; 1 big layout edit
+                    $500 upfront build + 10 updates &amp; 1 big layout edit
                   </div>
                 </button>
               </div>
